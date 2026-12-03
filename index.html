@@ -10,54 +10,87 @@
 <meta property="og:url" content="https://micahbrownmusic.com/">
 <meta property="og:title" content="Micah Brown — Lead Guitar & Vocals, Iration">
 <meta property="og:description" content="Lead guitar and vocals with Iration. Solo records and studio sessions from Costa Mesa.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://micahbrownmusic.com/assets/art-002-2020-portrait-color.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0b0e">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Micah Brown",
+"jobTitle":"Lead guitar and vocals, Iration","url":"https://micahbrownmusic.com/",
+"sameAs":["https://www.instagram.com/micahbrown/","https://www.facebook.com/micahbrownmusic",
+"https://open.spotify.com/artist/2EBxSoWRGoGZAi6szLqiRU","https://micahbrown.bandcamp.com/music"]}
+</script>
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  :root{--bg:#08090c;--bg2:#0e1116;--panel:#10141a;--ink:#eef2f6;--soft:#93a1b0;
-    --steel:#7fa8c9;--steel-hi:#a8c8e4;--steel-ink:#0a141f;--line:#232a33;
+  :root{--bg:#0a0b0e;--bg2:#0e1116;--panel:#13151a;--ink:#eef2f6;--soft:#93a1b0;
+    --steel:#7fa8c9;--steel-hi:#a8c8e4;--steel-dim:#41617f;--steel-ink:#0a141f;--line:#232a33;--warm:#e0aa6e;
     --pin:linear-gradient(90deg,var(--steel) 0 62%,transparent 62% 64%,var(--steel) 64% 100%)}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
-    line-height:1.6;-webkit-font-smoothing:antialiased}
+    line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   ::selection{background:var(--steel);color:var(--steel-ink)}
-  h1,h2,h3{font-weight:800;letter-spacing:-.015em;line-height:1.04;margin:0}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--steel-dim);border-radius:5px}
+  h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
   a{color:var(--steel)}
   a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  /* HERO — full-bleed photo, name under the face */
-  .hero-photo{position:relative}
-  .hero-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;
-    background:linear-gradient(180deg,transparent,rgba(8,9,12,.88));pointer-events:none}
-  .hero-photo img{width:100%;height:min(56vh,460px);object-fit:cover;object-position:center 22%;display:block}
-  .hero-photo figcaption{position:absolute;left:16px;bottom:14px;z-index:2;background:rgba(4,6,9,.72);color:var(--ink);
-    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:2px}
+  /* SCROLL REVEAL — set by JS only, so no-JS still shows everything */
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .js .rv.in{opacity:1;transform:none}
+  /* TOP BAR — slides in after the hero */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:30;transform:translateY(-102%);
+    background:rgba(10,11,14,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);transition:transform .35s ease}
+  .topbar.show{transform:none}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+  .topbar .name{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.92rem;color:var(--ink);text-decoration:none}
+  .topbar .btn{min-height:40px;padding:8px 20px;font-size:.92rem}
+  /* HERO — full-bleed photo, name + actions overlaid under the face */
+  .hero-photo{position:relative;display:flex;flex-direction:column;min-height:min(88svh,780px);overflow:hidden;background:#000}
+  .hero-photo figure{position:absolute;inset:0}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block;
+    animation:heroZoom 2.6s cubic-bezier(.22,.8,.3,1) both}
+  @keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+  .hero-photo .shade{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(10,11,14,.14) 0%,rgba(10,11,14,.24) 24%,rgba(10,11,14,.58) 44%,rgba(10,11,14,.86) 76%,#0a0b0e 100%)}
+  .hero-overlay{position:relative;z-index:2;margin-top:auto;padding:72px 0 24px}
+  .hero-overlay .kicker{text-shadow:0 1px 10px rgba(0,0,0,.75)}
+  .hero-overlay .controls{margin-top:18px}
+  .hero-overlay .socials{margin-top:14px}
   figure{margin:0}
-  .hero-text{padding:30px 0 10px}
-  .kicker{font-size:.74rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--steel);margin:0 0 10px}
-  .kicker::after{content:"";display:block;width:148px;height:5px;margin-top:10px;background:var(--pin)}
-  h1{font-size:clamp(3.2rem,11vw,6.6rem);text-transform:uppercase}
-  .lead{font-size:clamp(1.06rem,2.6vw,1.32rem);color:var(--ink);margin:14px 0 2px;max-width:34em}
+  .kicker{font-size:.74rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--steel);margin:0 0 12px}
+  .kicker::after{content:"";display:block;width:148px;height:5px;margin-top:12px;background:var(--pin)}
+  .hero-overlay .kicker{color:var(--steel-hi)}
+  h1{font-size:clamp(3rem,7.8vw,6rem);text-transform:uppercase;letter-spacing:-.03em;
+    text-shadow:0 2px 34px rgba(0,0,0,.45)}
+  .lead{font-size:clamp(1.08rem,2.6vw,1.36rem);color:var(--ink);margin:16px 0 2px;max-width:34em;
+    text-shadow:0 1px 18px rgba(0,0,0,.5)}
   .controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;min-height:52px;padding:13px 24px;border-radius:999px;
     text-decoration:none;font-size:1rem;font-weight:600;border:1px solid var(--steel);color:var(--ink);
-    background:transparent;cursor:pointer;font-family:inherit;transition:background .18s ease,color .18s ease,border-color .18s ease}
+    background:transparent;cursor:pointer;font-family:inherit;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease,box-shadow .18s ease}
   .btn:hover{border-color:var(--steel-hi);color:var(--steel-hi)}
-  .btn.solid{background:var(--steel);border-color:var(--steel);color:var(--steel-ink)}
-  .btn.solid:hover{background:var(--steel-hi);border-color:var(--steel-hi);color:var(--steel-ink)}
+  .btn:active{transform:scale(.98)}
+  .btn.solid{background:linear-gradient(180deg,var(--steel-hi),var(--steel));border-color:var(--steel);color:var(--steel-ink);
+    box-shadow:0 8px 28px rgba(127,168,201,.28)}
+  .btn.solid:hover{background:linear-gradient(180deg,var(--steel-hi),var(--steel-hi));border-color:var(--steel-hi);color:var(--steel-ink)}
   .btn.dark{border-color:var(--line);background:var(--bg2)}
-  .socials{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:1rem}
-  .socials a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .18s ease,color .18s ease}
-  .socials a:hover{color:var(--steel-hi);border-color:var(--steel)}
-  /* STEEL IRATION STRIP */
-  .strip{background:var(--steel);color:var(--steel-ink);margin-top:34px}
-  .strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:18px;padding-bottom:18px}
-  .strip b{font-size:1.08rem}
-  .strip a{color:var(--steel-ink);font-weight:700;text-underline-offset:3px}
+  .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .socials a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);
+    font-size:.92rem;font-weight:600;text-decoration:none;transition:border-color .18s ease,color .18s ease,background .18s ease}
+  .socials a:hover{color:var(--steel-hi);border-color:var(--steel);background:rgba(127,168,201,.12)}
+  footer .socials{margin-bottom:22px}
+
   /* SECTIONS — open layout, pro rhythm, hairlines */
-  section{padding:72px 0 8px}
+  section.wrap{padding:84px 24px 16px}
   section .kicker::after{width:96px}
-  h2{font-size:clamp(2rem,5.4vw,3.1rem);margin-bottom:14px}
-  h2 i{font-style:normal;color:var(--steel)}
+  h2{font-size:clamp(2.1rem,5.4vw,3.3rem);margin-bottom:16px;scroll-margin-top:96px}
+  h2 i{font-style:italic;color:var(--steel)}
   h3{font-size:1.38rem;margin-bottom:8px}
   p{margin:0 0 14px}
   .meta{color:var(--soft);font-size:.92rem}
@@ -65,96 +98,173 @@
   .grid.rev{grid-template-columns:.85fr 1.15fr}
   figure img{width:100%;height:auto;display:block}
   figure{overflow:hidden}
-  .grid figure img,.rule figure img{transition:transform .5s ease}
-  .grid figure:hover img{transform:scale(1.02)}
+  .grid>figure img,.rail figure img{aspect-ratio:4/5;object-fit:cover;object-position:center 20%;
+    border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.45);transition:transform .6s ease}
+  .grid>figure.wide img{aspect-ratio:3/2;object-position:center}
+  .grid>figure:hover img,.rail figure:hover img{transform:scale(1.02)}
+  .grid.onecol{grid-template-columns:1fr;max-width:47em}
+  .rail{display:grid;gap:30px;align-content:start}
+  @media (min-width:681px){.grid.rev>.rail{position:sticky;top:84px}}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .gallery figure img{aspect-ratio:1/1;object-fit:cover;object-position:center 20%;
+    border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .gallery .crop-pillar{aspect-ratio:1/1;overflow:hidden;border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .gallery .crop-pillar img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.36);transform-origin:50% 16%;border-radius:0;box-shadow:none}
   figcaption{color:var(--soft);font-size:.82rem;margin-top:10px;line-height:1.5}
+  figcaption::before{content:"";display:inline-block;width:14px;height:2px;background:var(--steel);
+    vertical-align:middle;margin-right:8px}
+  /* Pull quote + quote cards — his heart, set in type */
+  blockquote{margin:0;font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+  .pull{border-left:3px solid var(--warm);padding:6px 0 6px 22px;margin:6px 0 34px}
+  .pull p{font-size:clamp(1.45rem,3.4vw,2.15rem);font-style:italic;font-weight:700;line-height:1.25;margin:0 0 8px}
+  .pull cite{font-style:normal;font-size:.92rem;color:var(--soft);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .qcard{border-left:3px solid var(--steel);background:var(--panel);border-radius:0 10px 10px 0;
+    padding:16px 20px;margin:18px 0}
+  .qcard p{font-size:clamp(1.12rem,2.2vw,1.35rem);font-style:italic;font-weight:700;line-height:1.35;margin:0}
+  /* Record card + catalog */
+  .record-card{display:grid;grid-template-columns:132px 1fr;gap:18px;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:28px}
+  .record-card figure img{border-radius:8px}
+  .record-card h3{margin-top:2px}
+  .catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+  .ccard{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .18s ease,transform .15s ease,background .18s ease}
+  .ccard:hover{border-color:var(--steel);transform:translateY(-2px);background:var(--panel)}
+  .ccard b{display:block;font-size:1.05rem;margin-bottom:3px}
+  .ccard b i{color:var(--ink)}
+  .ccard span{color:var(--soft);font-size:.88rem}
+  .ccard .go{color:var(--steel);font-weight:700}
+  h2 i,h3 i{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;letter-spacing:0}
   .rule{border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
   details{border-top:1px solid var(--line);margin-top:18px}
-  summary{cursor:pointer;font-weight:700;font-size:1.12rem;padding:20px 0;min-height:52px;list-style:none}
+  summary{cursor:pointer;font-weight:700;font-size:1.12rem;padding:20px 0;min-height:52px;list-style:none;transition:color .18s ease;
+    display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary:hover{color:var(--steel-hi)}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";float:right;color:var(--steel);font-weight:400;transition:transform .2s ease}
-  details[open ] summary::after{content:"–"}
+  summary::after{content:"+";color:var(--steel);font-weight:400;transition:transform .2s ease;flex:none}
+  details[open] summary::after{content:"–"}
   details .body{padding:0 0 24px}
   .tracks{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:48px}
-  .tracks li{padding:8px 2px;border-bottom:1px solid var(--line);break-inside:avoid;display:flex;gap:10px}
+  .tracks li{padding:9px 4px;border-bottom:1px solid var(--line);break-inside:avoid;display:flex;gap:10px;transition:background .15s ease}
+  .tracks li:hover{background:rgba(127,168,201,.07)}
   .tracks .n{color:var(--steel);width:1.5em;flex:none;font-weight:700}
   .tracks .feat{color:var(--soft);font-size:.86rem}
   ul.facts{margin:12px 0 0;padding-left:20px}
   ul.facts li{margin:9px 0}
-  .facade{width:100%;text-align:left;background:var(--bg2);border:1px solid var(--steel);color:var(--ink);
-    padding:20px;font-size:1rem;cursor:pointer;min-height:56px;font-family:inherit;border-radius:6px;transition:border-color .18s ease,background .18s ease}
-  .facade:hover{border-color:var(--steel-hi);background:var(--panel)}
-  .facade small{display:block;color:var(--soft);margin-top:5px}
-  iframe.player{width:100%;border:0;height:120px;display:block}
-  iframe.video{width:100%;aspect-ratio:16/9;border:0;display:block}
+  .facade{position:relative;width:100%;text-align:left;background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--steel);color:var(--ink);
+    padding:20px 20px 20px 78px;font-size:1.02rem;font-weight:600;cursor:pointer;min-height:64px;font-family:inherit;border-radius:8px;
+    transition:border-color .18s ease,background .18s ease,transform .15s ease,box-shadow .18s ease}
+  .facade::before{content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);width:42px;height:42px;
+    border-radius:50%;background:var(--steel);box-shadow:0 4px 16px rgba(127,168,201,.35)}
+  .facade::after{content:"";position:absolute;left:36px;top:50%;transform:translateY(-50%);
+    border-left:13px solid var(--steel-ink);border-top:8px solid transparent;border-bottom:8px solid transparent}
+  .facade:hover{border-color:var(--steel-hi);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .facade small{display:block;color:var(--soft);margin-top:5px;font-weight:400}
+  iframe.player{width:100%;max-width:700px;border:1px solid var(--line);border-radius:8px;height:120px;display:block;background:var(--panel)}
+  iframe.video{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;display:block;background:#000}
   .shareurl{word-break:break-all;color:var(--soft);font-size:.9rem}
   .stickybar{display:none}
-  footer{margin-top:72px;background:#000;padding:36px 0 44px;color:var(--soft);font-size:.9rem}
+  footer{margin-top:76px;background:#000;padding:40px 0 44px;color:var(--soft);font-size:.9rem}
   footer .wrap::before{content:"";display:block;width:148px;height:5px;background:var(--pin);margin-bottom:24px}
+  .wordmark{font-size:clamp(2.1rem,10.2vw,6.8rem);font-weight:800;letter-spacing:-.02em;line-height:.95;
+    text-transform:uppercase;color:#151c23;margin:0 0 28px;white-space:nowrap;overflow:hidden}
+  @supports (-webkit-text-stroke:1px black){.wordmark{color:transparent;-webkit-text-stroke:1px #3b4e61}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero-photo img{animation:none}
+    .js .rv{opacity:1;transform:none;transition:none}
+    .grid>figure img,.rail figure img,.btn,.facade,.topbar,.ccard,.stickybar{transition:none}
+  }
+  @media (max-width:960px){
+    .record-card{grid-template-columns:1fr}
+    .record-card figure{max-width:168px}
+  }
   @media (max-width:680px){
     .wrap{padding:0 18px}
-    .hero-photo img{height:320px}
-    .hero-text{padding-top:24px}
-    section{padding:54px 0 6px}
+    .topbar{display:none}
+    .hero-photo{min-height:88svh}
+    .hero-photo img{object-position:center 6%}
+    .hero-photo .shade{background:linear-gradient(180deg,rgba(10,11,14,.25) 0%,rgba(10,11,14,.50) 34%,rgba(10,11,14,.84) 64%,#0a0b0e 100%)}
+    .hero-overlay{padding:96px 0 20px}
+    .hero-overlay h1{font-size:clamp(2.4rem,10.8vw,4rem)}
+    .hero-overlay .lead{margin-top:10px}
+    .hero-overlay .controls{margin-top:14px;gap:10px}
+    .hero-overlay .socials{margin-top:12px;gap:8px}
+    .grid.rev>.body-col{order:-1}
+    section.wrap{padding:56px 18px 12px}
     .grid,.grid.rev{grid-template-columns:1fr;gap:28px}
+    .gallery{grid-template-columns:1fr}
+    .record-card{grid-template-columns:1fr}
+    .record-card figure{max-width:220px}
+    .catalog{grid-template-columns:1fr}
     .tracks{columns:1}
-    .stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(0,0,0,.94);border-top:1px solid var(--steel)}
+    .stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;
+      background:rgba(10,11,14,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      border-top:1px solid var(--steel);transform:translateY(103%);transition:transform .35s ease;
+      padding-bottom:env(safe-area-inset-bottom);pointer-events:none}
+    .stickybar.show{transform:none;pointer-events:auto}
     .stickybar a{flex:1;text-align:center;padding:15px 6px;color:var(--ink);text-decoration:none;font-size:1rem;min-height:52px}
     .stickybar a+a{border-left:1px solid var(--line)}
-    body{padding-bottom:54px}
+    body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   }
 </style>
 </head>
 <body>
 
+<div class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="name" href="#">Micah Brown</a>
+    <a class="btn solid" href="#current">Listen</a>
+  </div>
+</div>
 
 <div class="hero-photo">
   <figure>
-    <img src="assets/art-002-2020-portrait-color.jpg"
+    <img src="assets/art-002-2020-portrait-color.jpg" width="1080" height="1080"
       srcset="assets/art-002-2020-portrait-color-640.jpg 640w, assets/art-002-2020-portrait-color.jpg 1080w" sizes="100vw"
       alt="Portrait of Micah Brown" fetchpriority="high">
-    <figcaption>Studio archive</figcaption>
   </figure>
-</div>
-
-<div class="hero-text wrap">
-  <p class="kicker">Micah Brown</p>
-  <h1>Micah Brown</h1>
-  <p class="lead">Lead guitar and vocals with Iration. Solo records and studio sessions from Costa Mesa.</p>
-  <div class="controls">
-    <a class="btn solid" href="https://www.iration.fm/whereitallbegan">Listen to the album</a>
-    <button class="btn dark" type="button" data-share data-share-url="https://micahbrownmusic.com/">Share</button>
-  </div>
-  <nav class="socials" aria-label="Micah Brown on social media">
-    <a href="https://www.instagram.com/micahbrown/">Instagram</a>
-    <a href="https://www.facebook.com/micahbrownmusic">Facebook</a>
-    <a href="https://open.spotify.com/artist/2EBxSoWRGoGZAi6szLqiRU">Spotify</a>
-    <a href="https://micahbrown.bandcamp.com/music">Bandcamp</a>
-    <a href="https://www.bandsintown.com/a/1057028-micah-brown">Bandsintown</a>
-  </nav>
-</div>
-
-<div class="strip">
-  <div class="wrap">
-    <b>With Iration — <i>Where It All Began</i></b>
-    <span>The band&rsquo;s eleventh studio album · May 1, 2026 · Three Prong Records</span>
-    <a href="https://www.iration.fm/whereitallbegan">Listen to the album</a>
-    <a href="https://www.youtube.com/watch?v=kgqkoSDZ65k">Watch Shoyu</a>
+  <div class="shade"></div>
+  <div class="hero-overlay">
+    <div class="wrap">
+      <p class="kicker">Iration · Solo · Sessions</p>
+      <h1>Micah Brown</h1>
+      <p class="lead">Lead guitar and vocals with Iration. Solo records and studio sessions from Costa Mesa.</p>
+      <div class="controls">
+        <a class="btn solid" href="#current">Listen now</a>
+        <a class="btn dark" href="https://www.iration.fm/whereitallbegan" target="_blank" rel="noopener">Stream the album</a>
+        <button class="btn dark" type="button" data-share data-share-url="https://micahbrownmusic.com/">Share</button>
+      </div>
+      <nav class="socials" aria-label="Micah Brown on social media">
+        <a href="https://www.instagram.com/micahbrown/">Instagram</a>
+        <a href="https://www.facebook.com/micahbrownmusic">Facebook</a>
+        <a href="https://open.spotify.com/artist/2EBxSoWRGoGZAi6szLqiRU">Spotify</a>
+        <a href="https://micahbrown.bandcamp.com/music">Bandcamp</a>
+        <a href="https://www.bandsintown.com/a/1057028-micah-brown">Bandsintown</a>
+      </nav>
+    </div>
   </div>
 </div>
 
-<section class="wrap" aria-labelledby="current">
-  <p class="kicker">Current work · Iration</p>
+<section class="wrap rv" aria-labelledby="current">
+  <p class="kicker">01 · Current work — Iration</p>
   <h2 id="current"><i>Where It All Began</i></h2>
+  <p class="meta">The band&rsquo;s eleventh studio album · May 1, 2026 · Three Prong Records</p>
   <div class="grid">
     <div>
       <p>Micah plays guitar and sings on the record. On &ldquo;Shoyu&rdquo; — released as a single on
       March 6, 2026 — he is one of six credited writers: Micah Pueschel, Micah Brown, Adam Taylor,
       Joseph Dickens, Cayson Peterson and Drake Peterson. Produced by Iration.</p>
+      <div data-facade="video" data-title="YouTube player — Shoyu, Iration official video" data-src="https://www.youtube-nocookie.com/embed/kgqkoSDZ65k">
+        <button class="facade" type="button">Watch — &ldquo;Shoyu&rdquo; official video
+          <small>Tap to play.</small></button>
+      </div>
       <div class="controls">
-        <a class="btn solid" href="https://www.youtube.com/watch?v=kgqkoSDZ65k">Watch Shoyu — official video</a>
         <button class="btn dark" type="button" data-share data-share-url="https://www.youtube.com/watch?v=kgqkoSDZ65k">Share Shoyu</button>
       </div>
+      <p class="meta">Or <a href="https://www.youtube.com/watch?v=kgqkoSDZ65k">watch Shoyu on YouTube</a>.</p>
       <p class="meta">Album: <a href="https://www.iration.fm/whereitallbegan">listen at the album hub</a> ·
       Shoyu credits: <a href="https://www.irationmusic.com/shoyu">irationmusic.com/shoyu</a> ·
       his member page: <a href="https://www.irationmusic.com/micah-brown">irationmusic.com/micah-brown</a></p>
@@ -182,8 +292,8 @@
         </div>
       </details>
     </div>
-    <figure>
-      <img loading="lazy" src="assets/art-002-2025-red-rocks-live-640.jpg"
+    <figure class="wide">
+      <img loading="lazy" src="assets/art-002-2025-red-rocks-live-640.jpg" width="1080" height="720"
         srcset="assets/art-002-2025-red-rocks-live-640.jpg 640w, assets/art-002-2025-red-rocks-live.jpg 1080w" sizes="(max-width:680px) 100vw, 40vw"
         alt="Iration performing live at Red Rocks Amphitheatre">
       <figcaption>Live with Iration — Red Rocks Amphitheatre.</figcaption>
@@ -191,90 +301,122 @@
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="solo">
-  <p class="kicker">Solo</p>
+<section class="wrap rv" aria-labelledby="solo">
+  <p class="kicker">02 · Solo</p>
   <h2 id="solo">His own records</h2>
+  <blockquote class="pull">
+    <p>&ldquo;wildly intimidating blast of dexterous finger-picking&rdquo;</p>
+    <cite>— OC Weekly, on his live playing</cite>
+  </blockquote>
   <div class="grid rev">
-    <figure>
-      <img loading="lazy" src="assets/art-002-control-room-guitar.jpg"
-        alt="Micah Brown playing guitar in the control room at 17th Street Recording Studio">
-      <figcaption>Studio archive — 17th Street Recording Studio, Costa Mesa.</figcaption>
-    </figure>
-    <div>
-      <figure style="max-width:300px;margin:0 0 16px">
-        <img loading="lazy" src="assets/pier-2025-portrait.jpg"
-          srcset="assets/pier-2025-portrait-640.jpg 640w, assets/pier-2025-portrait.jpg 720w" sizes="(max-width:680px) 100vw, 300px"
-          alt="Micah Brown in 2025, wearing a white cap and glasses">
-        <figcaption>2025. Photo via The Pier — the photographer is not credited in the source;
-        clearance for public use still to be confirmed.</figcaption>
+    <div class="rail">
+      <figure>
+        <img loading="lazy" src="assets/art-002-control-room-guitar.jpg" width="612" height="612"
+          alt="Micah Brown playing guitar in the control room at 17th Street Recording Studio">
+        <figcaption>Studio archive — 17th Street Recording Studio, Costa Mesa.</figcaption>
       </figure>
+      <figure>
+        <img loading="lazy" src="assets/pier-2025-portrait.jpg" width="720" height="720"
+          srcset="assets/pier-2025-portrait-640.jpg 640w, assets/pier-2025-portrait.jpg 720w" sizes="(max-width:680px) 100vw, 34vw"
+          alt="Micah Brown in 2025, wearing a white cap and glasses">
+        <figcaption>2025. Photo via The Pier.</figcaption>
+      </figure>
+    </div>
+    <div class="body-col">
       <h3>&ldquo;International You Day&rdquo; — with Pepper</h3>
       <p class="meta">Acoustic cover of the No Use For A Name song · <i>Operation Irie</i>, LAW Records, October 10, 2025</p>
-      <div data-facade="video" data-src="https://www.youtube-nocookie.com/embed/M1sgfX0K0fw">
+      <div data-facade="video" data-title="YouTube player — International You Day, LAW Records" data-src="https://www.youtube-nocookie.com/embed/M1sgfX0K0fw">
         <button class="facade" type="button">Listen — official LAW Records audio
-          <small>Loads the YouTube player only when tapped. Nothing loads before that.</small></button>
+          <small>Official audio — tap to play.</small></button>
       </div>
-      <p class="meta">Fallback: <a href="https://www.youtube.com/watch?v=M1sgfX0K0fw">listen on YouTube</a> —
+      <p class="meta">Or <a href="https://www.youtube.com/watch?v=M1sgfX0K0fw">listen on YouTube</a> —
       Micah Brown, &ldquo;International You Day&rdquo; [Official Audio], LAW Records.</p>
 
-      <div class="rule">
-        <h3><i>The Isle of Her</i> (2012)</h3>
-        <figure style="max-width:190px;margin:0 0 14px">
-          <img loading="lazy" src="assets/art-002-cover-isle-of-her.jpg"
-            alt="The Isle of Her album cover artwork">
-          <figcaption>Album artwork, signed &ldquo;Miller.&rdquo;</figcaption>
-        </figure>
-        <p class="meta">Recorded at 17th Street Recording Studio, Costa Mesa · produced, engineered,
-        mixed and mastered by Lewis Richards</p>
-        <div data-facade="player" data-src="https://bandcamp.com/EmbeddedPlayer/album=387432075/size=large/bgcol=15151f/linkcol=7fa8c9/tracklist=false/artwork=small/transparent=true/">
-          <button class="facade" type="button">Listen — Bandcamp player
-            <small>Loads the Bandcamp player only when tapped.</small></button>
-        </div>
-        <p class="meta">Fallback: <a href="https://micahbrown.bandcamp.com/album/the-isle-of-her">the album on Bandcamp</a>.
-        It reached the Top 20 of the iTunes Singer-Songwriter chart on release.</p>
+  <div class="record-card">
+    <figure>
+      <img loading="lazy" src="assets/art-002-cover-isle-of-her.jpg" width="1000" height="1000"
+        alt="The Isle of Her album cover artwork">
+      <figcaption>Album artwork, signed &ldquo;Miller.&rdquo;</figcaption>
+    </figure>
+    <div>
+      <h3><i>The Isle of Her</i> (2012)</h3>
+      <p class="meta">Recorded at 17th Street Recording Studio, Costa Mesa · produced, engineered,
+      mixed and mastered by Lewis Richards. It reached the Top 20 of the iTunes
+      Singer-Songwriter chart on release.</p>
+      <div data-facade="player" data-title="Bandcamp player — The Isle of Her" data-src="https://bandcamp.com/EmbeddedPlayer/album=387432075/size=large/bgcol=13151a/linkcol=7fa8c9/tracklist=false/artwork=none/transparent=true/">
+        <button class="facade" type="button">Listen — <i>The Isle of Her</i>
+          <small>Tap to play the album.</small></button>
       </div>
+      <p class="meta">Or <a href="https://micahbrown.bandcamp.com/album/the-isle-of-her">open the album on Bandcamp</a>.</p>
+    </div>
+  </div>
+
+  <div class="catalog">
+    <a class="ccard" href="https://micahbrown.bandcamp.com/album/down-like-hail">
+      <b><i>Down Like Hail</i></b>
+      <span>First album · 2011 · 7 tracks — <span class="go">Bandcamp</span></span></a>
+    <a class="ccard" href="https://micahbrown.bandcamp.com/album/gambles-prospects">
+      <b><i>Gambles &amp; Prospects</i></b>
+      <span>7&Prime; · recorded at SoundtreeLA — <span class="go">Bandcamp</span></span></a>
+    <a class="ccard" href="https://micahbrown.bandcamp.com/track/you-and-i">
+      <b>&ldquo;You and I&rdquo;</b>
+      <span>Single · 2016 — <span class="go">Bandcamp</span></span></a>
+    <a class="ccard" href="https://recordstoreday.com/SpecialRelease/19889">
+      <b><i>Operation Irie</i> on vinyl</b>
+      <span>Record Store Day 2026 · 2&times;LP — <span class="go">RSD listing</span></span></a>
+  </div>
     </div>
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="story">
-  <p class="kicker">How it started</p>
+<section class="wrap rv" aria-labelledby="story">
+  <p class="kicker">03 · How it started</p>
   <h2 id="story">An open mic and fifty bucks</h2>
-  <div class="grid">
+  <div class="grid onecol">
     <div>
       <p>The first time he sang an original song in front of strangers was an open mic at the OC Tavern
       in San Clemente, around 2009. He played a song called <i>Prodigal Son</i> and won first place —
       fifty dollars. He had been too self-conscious to sing in front of people until his early twenties;
       a few friends pushed him to that open mic. (His own telling, Tinnitist, 2020.)</p>
-      <p>Asked for the best advice he was ever given: &ldquo;Treat others how you would want to be
-      treated. The Golden Rule itself can get you pretty far in life.&rdquo; Asked to tell a joke:
-      &ldquo;I only have cheesy jokes that aren&rsquo;t very Gouda.&rdquo;</p>
-      <p class="meta">Both from <a href="https://tinnitist.com/2020/07/30/20-questions-with-irations-micah-brown/">20 Questions
-      With Iration&rsquo;s Micah Brown</a>, Tinnitist, July 30, 2020. On what the music is for, same
-      interview: &ldquo;coming together&hellip; being a part of a kind, loving community, promoting unity.&rdquo;</p>
+      <p>Asked for the best advice he was ever given, and to tell a joke, in the same interview:</p>
+      <blockquote class="qcard">
+        <p>&ldquo;Treat others how you would want to be treated. The Golden Rule itself can get you
+        pretty far in life.&rdquo;</p>
+      </blockquote>
+      <blockquote class="qcard">
+        <p>&ldquo;I only have cheesy jokes that aren&rsquo;t very Gouda.&rdquo;</p>
+      </blockquote>
+      <p class="meta">On what the music is for, same interview:</p>
+      <blockquote class="qcard">
+        <p>&ldquo;coming together&hellip; being a part of a kind, loving community, promoting unity&rdquo;</p>
+      </blockquote>
+      <p class="meta">All from <a href="https://tinnitist.com/2020/07/30/20-questions-with-irations-micah-brown/">20 Questions
+      With Iration&rsquo;s Micah Brown</a>, Tinnitist, July 30, 2020.</p>
     </div>
+  </div>
+
+  <div class="gallery">
     <figure>
-      <img loading="lazy" src="assets/art-002-2018-session-selfie.jpg"
-        srcset="assets/art-002-2018-session-selfie-640.jpg 640w, assets/art-002-2018-session-selfie.jpg 1080w" sizes="(max-width:680px) 100vw, 40vw"
+      <img loading="lazy" src="assets/art-002-2018-session-selfie.jpg" width="1080" height="1076"
+        srcset="assets/art-002-2018-session-selfie-640.jpg 640w, assets/art-002-2018-session-selfie.jpg 1080w" sizes="(max-width:680px) 100vw, 33vw"
         alt="Micah Brown wearing headphones during a recording session at 17th Street, with Lewis Richards">
       <figcaption>In session at 17th Street — Micah (headphones) with Lewis Richards, recording new
       Micah Brown music. Photo shared by @17thstreetrecording, 2018.</figcaption>
     </figure>
+    <figure>
+      <img loading="lazy" src="assets/art-002-live-with-anuhea.jpg" width="612" height="612"
+        alt="Micah Brown performing live with Anuhea">
+      <figcaption>Live with Anuhea, singing Bob Marley — per the original caption on
+      @17thstreetrecording.</figcaption>
+    </figure>
+    <figure>
+      <div class="crop-pillar">
+        <img loading="lazy" src="assets/art-002-2014-dog-selfie.jpg" width="640" height="640"
+          alt="Micah Brown holding a dog that is licking his face">
+      </div>
+      <figcaption>From Micah&rsquo;s own Instagram, posted 2014.</figcaption>
+    </figure>
   </div>
-
-  <figure style="max-width:430px;margin-top:26px">
-    <img loading="lazy" src="assets/art-002-live-with-anuhea.jpg"
-      alt="Micah Brown performing live with Anuhea">
-    <figcaption>Live with Anuhea, singing Bob Marley — per the original caption on
-    @17thstreetrecording. A club stage, not the studio; the photo itself is undated.</figcaption>
-  </figure>
-
-  <figure style="max-width:430px;margin-top:26px">
-    <img loading="lazy" src="assets/art-002-2014-dog-selfie.jpg"
-      alt="Micah Brown holding a dog that is licking his face">
-    <figcaption>From Micah&rsquo;s own Instagram, posted 2014. No caption text was recovered —
-    the dog is not named here because no source names it.</figcaption>
-  </figure>
 
   <details>
     <summary>Timeline</summary>
@@ -287,7 +429,7 @@
         <li><b>August 28, 2012</b> — <i>The Isle of Her</i> (14 tracks), recorded at 17th Street
           Recording Studio with Lewis Richards.</li>
         <li><b>2013</b> — joins Iration (his own account, Tinnitist 2020; the band&rsquo;s reference
-          listings say 2014 — the year is his interview&rsquo;s, flagged in the site records).</li>
+          listings say 2014).</li>
         <li><b>October 10, 2025</b> — &ldquo;International You Day&rdquo; with Pepper, on
           <i>Operation Irie</i> (LAW Records).</li>
         <li><b>May 1, 2026</b> — <i>Where It All Began</i>, Iration (Three Prong Records).</li>
@@ -299,30 +441,21 @@
     <summary>Press — in their words</summary>
     <div class="body">
       <ul class="facts">
-        <li>&ldquo;wildly intimidating blast of dexterous finger-picking&rdquo; — OC Weekly, on his live playing.</li>
         <li>The Pier&rsquo;s 2015 Editor&rsquo;s Pick piece records Micah Pueschel confirming that Iration&rsquo;s
           &ldquo;Stay Awake&rdquo; &ldquo;was kind of a Micah Brown original thing.&rdquo;
           <a href="https://thepier.org/editors-picks-top-tunes-of-2015/">The Pier</a></li>
-        <li>Full press archive (43 items, 49 sourced quotes) is held with the site records for the relaunch.</li>
       </ul>
     </div>
   </details>
 
   <details>
-    <summary>More records &amp; credits</summary>
+    <summary>More credits</summary>
     <div class="body">
       <ul class="facts">
-        <li><i>Down Like Hail</i> (2011) — <a href="https://micahbrown.bandcamp.com/album/down-like-hail">Bandcamp</a></li>
-        <li><i>Gambles &amp; Prospects</i> 7&Prime; — made at SoundtreeLA, not 17th Street.
-          <a href="https://micahbrown.bandcamp.com/album/gambles-prospects">Bandcamp</a></li>
-        <li>&ldquo;You and I&rdquo; (2016) — <a href="https://micahbrown.bandcamp.com/track/you-and-i">Bandcamp</a></li>
         <li>Three Orange County Music Awards.</li>
-        <li>Guest work includes harmonies on Dirty Heads&rsquo; <i>Cabin By The Sea</i> and a producer and
-          main-artist credit on Claire Wright&rsquo;s &ldquo;It&rsquo;s Ok to Be Happy&rdquo;
-          (<i>Holding on Tight</i>, Ineffable, 2025; credit per Qobuz — no direct album link verified,
-          so none is printed).</li>
-        <li><i>Operation Irie</i> on vinyl — Record Store Day 2026 2&times;LP.
-          <a href="https://recordstoreday.com/SpecialRelease/19889">Record Store Day listing</a></li>
+        <li>Harmonies on Dirty Heads&rsquo; <i>Cabin By The Sea</i>.</li>
+        <li>Producer and main-artist credit on Claire Wright&rsquo;s &ldquo;It&rsquo;s Ok to Be Happy&rdquo;
+          (<i>Holding on Tight</i>, Ineffable, 2025).</li>
       </ul>
     </div>
   </details>
@@ -330,6 +463,7 @@
 
 <footer>
   <div class="wrap">
+    <p class="wordmark" aria-hidden="true">Micah Brown</p>
     <nav class="socials" aria-label="More links">
       <a href="https://www.instagram.com/micahbrown/">Instagram</a>
       <a href="https://www.facebook.com/micahbrownmusic">Facebook</a>
@@ -339,14 +473,14 @@
       <a href="https://www.bandsintown.com/a/1057028-micah-brown">Bandsintown</a>
       <a href="https://www.allmusic.com/artist/micah-brown-mn0001033591">AllMusic</a>
     </nav>
-    <p>Micah Brown. Facts and links as sourced December 1–2, 2026. Photos from the
-    artist&rsquo;s and the studio&rsquo;s own posts; album artwork as credited.</p>
+    <p>Micah Brown. Photos from the artist&rsquo;s and the studio&rsquo;s own posts;
+    album artwork as credited.</p>
   </div>
 </footer>
 
-<nav class="stickybar" aria-label="Quick actions">
-  <a href="#current">Album</a>
-  <a href="#solo">Listen</a>
+<nav class="stickybar" id="stickybar" aria-label="Quick actions">
+  <a href="#current">Listen</a>
+  <a href="#solo">Records</a>
   <a href="https://www.bandsintown.com/a/1057028-micah-brown">Follow</a>
 </nav>
 
@@ -356,7 +490,9 @@ document.querySelectorAll('[data-facade]').forEach(function(box){
     var f=document.createElement('iframe');
     f.src=box.getAttribute('data-src');
     f.className=box.getAttribute('data-facade')==='video'?'video':'player';
-    f.title=box.getAttribute('data-facade')==='video'?'YouTube player — International You Day, LAW Records':'Bandcamp player — The Isle of Her';
+    f.title=box.getAttribute('data-title')||'Media player';
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.loading='lazy';
     f.setAttribute('allow','encrypted-media; picture-in-picture');
     f.setAttribute('allowfullscreen','');
     box.replaceWith(f);
@@ -365,8 +501,14 @@ document.querySelectorAll('[data-facade]').forEach(function(box){
 document.querySelectorAll('[data-share]').forEach(function(btn){
   btn.addEventListener('click',function(){
     var url=btn.getAttribute('data-share-url');
-    var done=function(){btn.textContent='Link copied';};
+    var orig=btn.textContent;
+    var done=function(){
+      btn.textContent='Link copied';
+      setTimeout(function(){btn.textContent=orig;},2200);
+    };
     var showUrl=function(){
+      var n=btn.nextElementSibling;
+      if(n && n.classList.contains('shareurl')){return;}
       var s=document.createElement('span');s.className='shareurl';s.textContent=' '+url;
       btn.after(s);
     };
@@ -382,6 +524,25 @@ document.querySelectorAll('[data-share]').forEach(function(btn){
     else{showUrl();}
   });
 });
+/* Scroll reveal */
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.08});
+  els.forEach(function(e){io.observe(e);});
+})();
+/* Fixed bars after the hero (top bar on desktop, thumb bar on phones) */
+(function(){
+  var bars=[document.getElementById('topbar'),document.getElementById('stickybar')];
+  var onScroll=function(){
+    var show=window.scrollY>window.innerHeight*.55;
+    bars.forEach(function(b){if(b){b.classList.toggle('show',show);}});
+  };
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
 </script>
 
 </body>
