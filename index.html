@@ -49,26 +49,18 @@
   .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
   .topbar .name{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.92rem;color:var(--ink);text-decoration:none}
   .topbar .btn{min-height:40px;padding:8px 20px;font-size:.92rem}
-  /* HERO — full-bleed photo, name + actions overlaid under the face */
-  .hero-photo{position:relative;display:flex;flex-direction:column;min-height:min(88svh,780px);overflow:hidden;background:#000}
-  .hero-photo figure{position:absolute;inset:0}
-  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block;
-    animation:heroZoom 2.6s cubic-bezier(.22,.8,.3,1) both}
-  @keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
-  .hero-photo .shade{position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(10,11,14,.14) 0%,rgba(10,11,14,.24) 24%,rgba(10,11,14,.58) 44%,rgba(10,11,14,.86) 76%,#0a0b0e 100%)}
-  .hero-overlay{position:relative;z-index:2;margin-top:auto;padding:72px 0 24px}
-  .hero-overlay .kicker{text-shadow:0 1px 10px rgba(0,0,0,.75)}
-  .hero-overlay .controls{margin-top:18px}
-  .hero-overlay .socials{margin-top:14px}
+  /* HERO — photo first and clean; name and actions BELOW the photo */
+  .hero-photo{background:#000}
+  .hero-photo img{width:100%;height:min(64vh,540px);object-fit:cover;object-position:center 20%;display:block;
+    filter:brightness(1.05) saturate(1.06)}
+  .hero-text{padding:28px 0 8px}
+  .hero-text .controls{margin-top:20px}
+  .hero-text .socials{margin-top:20px}
   figure{margin:0}
   .kicker{font-size:.74rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--steel);margin:0 0 12px}
   .kicker::after{content:"";display:block;width:148px;height:5px;margin-top:12px;background:var(--pin)}
-  .hero-overlay .kicker{color:var(--steel-hi)}
-  h1{font-size:clamp(3rem,7.8vw,6rem);text-transform:uppercase;letter-spacing:-.03em;
-    text-shadow:0 2px 34px rgba(0,0,0,.45)}
-  .lead{font-size:clamp(1.08rem,2.6vw,1.36rem);color:var(--ink);margin:16px 0 2px;max-width:34em;
-    text-shadow:0 1px 18px rgba(0,0,0,.5)}
+  h1{font-size:clamp(3rem,7.8vw,6rem);text-transform:uppercase;letter-spacing:-.03em}
+  .lead{font-size:clamp(1.08rem,2.6vw,1.36rem);color:var(--ink);margin:16px 0 2px;max-width:34em}
   .controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;min-height:52px;padding:13px 24px;border-radius:999px;
     text-decoration:none;font-size:1rem;font-weight:600;border:1px solid var(--steel);color:var(--ink);
@@ -79,11 +71,11 @@
     box-shadow:0 8px 28px rgba(127,168,201,.28)}
   .btn.solid:hover{background:linear-gradient(180deg,var(--steel-hi),var(--steel-hi));border-color:var(--steel-hi);color:var(--steel-ink)}
   .btn.dark{border-color:var(--line);background:var(--bg2)}
-  .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .socials a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
-    background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);
-    font-size:.92rem;font-weight:600;text-decoration:none;transition:border-color .18s ease,color .18s ease,background .18s ease}
-  .socials a:hover{color:var(--steel-hi);border-color:var(--steel);background:rgba(127,168,201,.12)}
+  .socials{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px}
+  .socials a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;
+    color:var(--ink);font-size:.98rem;font-weight:600;text-decoration:none;
+    border-bottom:1px solid var(--line);transition:border-color .18s ease,color .18s ease}
+  .socials a:hover{color:var(--steel-hi);border-color:var(--steel)}
   footer .socials{margin-bottom:22px}
 
   /* SECTIONS — open layout, pro rhythm, hairlines */
@@ -184,14 +176,12 @@
   @media (max-width:680px){
     .wrap{padding:0 18px}
     .topbar{display:none}
-    .hero-photo{min-height:88svh}
-    .hero-photo img{object-position:center 6%}
-    .hero-photo .shade{background:linear-gradient(180deg,rgba(10,11,14,.25) 0%,rgba(10,11,14,.50) 34%,rgba(10,11,14,.84) 64%,#0a0b0e 100%)}
-    .hero-overlay{padding:96px 0 20px}
-    .hero-overlay h1{font-size:clamp(2.4rem,10.8vw,4rem)}
-    .hero-overlay .lead{margin-top:10px}
-    .hero-overlay .controls{margin-top:14px;gap:10px}
-    .hero-overlay .socials{margin-top:12px;gap:8px}
+    .hero-photo img{height:52svh;object-position:center 14%}
+    .hero-text{padding-top:22px}
+    .hero-text h1{font-size:clamp(2.6rem,11.5vw,4rem)}
+    .hero-text .lead{margin-top:10px}
+    .hero-text .controls{margin-top:16px;gap:10px}
+    .hero-text .socials{margin-top:14px;gap:6px 18px}
     .grid.rev>.body-col{order:-1}
     section.wrap{padding:56px 18px 12px}
     .grid,.grid.rev{grid-template-columns:1fr;gap:28px}
@@ -226,15 +216,14 @@
       srcset="assets/art-002-2020-portrait-color-640.jpg 640w, assets/art-002-2020-portrait-color.jpg 1080w" sizes="100vw"
       alt="Portrait of Micah Brown" fetchpriority="high">
   </figure>
-  <div class="shade"></div>
-  <div class="hero-overlay">
-    <div class="wrap">
+</div>
+<div class="hero-text wrap">
       <p class="kicker">Iration · Solo · Sessions</p>
       <h1>Micah Brown</h1>
       <p class="lead">Lead guitar and vocals with Iration. Solo records and studio sessions from Costa Mesa.</p>
       <div class="controls">
         <a class="btn solid" href="#current">Listen now</a>
-        <a class="btn dark" href="https://www.iration.fm/whereitallbegan" target="_blank" rel="noopener">Stream the album</a>
+        <a class="btn dark" href="https://www.irationmusic.com/music" target="_blank" rel="noopener">Stream the album</a>
         <button class="btn dark" type="button" data-share data-share-url="https://micahbrownmusic.com/">Share</button>
       </div>
       <nav class="socials" aria-label="Micah Brown on social media">
@@ -244,8 +233,6 @@
         <a href="https://micahbrown.bandcamp.com/music">Bandcamp</a>
         <a href="https://www.bandsintown.com/a/1057028-micah-brown">Bandsintown</a>
       </nav>
-    </div>
-  </div>
 </div>
 
 <section class="wrap rv" aria-labelledby="current">
@@ -265,7 +252,7 @@
         <button class="btn dark" type="button" data-share data-share-url="https://www.youtube.com/watch?v=kgqkoSDZ65k">Share Shoyu</button>
       </div>
       <p class="meta">Or <a href="https://www.youtube.com/watch?v=kgqkoSDZ65k">watch Shoyu on YouTube</a>.</p>
-      <p class="meta">Album: <a href="https://www.iration.fm/whereitallbegan">listen at the album hub</a> ·
+      <p class="meta">Album: <a href="https://www.irationmusic.com/music">the band&rsquo;s music page</a> ·
       Shoyu credits: <a href="https://www.irationmusic.com/shoyu">irationmusic.com/shoyu</a> ·
       his member page: <a href="https://www.irationmusic.com/micah-brown">irationmusic.com/micah-brown</a></p>
       <details>
@@ -378,6 +365,8 @@
       in San Clemente, around 2009. He played a song called <i>Prodigal Son</i> and won first place —
       fifty dollars. He had been too self-conscious to sing in front of people until his early twenties;
       a few friends pushed him to that open mic. (His own telling, Tinnitist, 2020.)</p>
+      <p><a href="story.html">Read the long story &rarr;</a> — the albums, the awards, and the
+      decade with Iration, told from the press record.</p>
       <p>Asked for the best advice he was ever given, and to tell a joke, in the same interview:</p>
       <blockquote class="qcard">
         <p>&ldquo;Treat others how you would want to be treated. The Golden Rule itself can get you
