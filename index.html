@@ -11,73 +11,94 @@
 <meta property="og:title" content="Micah Brown — Lead Guitar & Vocals, Iration">
 <meta property="og:description" content="Lead guitar and vocals with Iration. Solo records and studio sessions from Costa Mesa.">
 <style>
-  :root{--bg:#0a0a10;--bg2:#12121c;--panel:#15151f;--ink:#f2f0fa;--soft:#a9a4c4;
-    --lav:#b7a6e8;--lav-ink:#191430;--line:#26263a}
+  :root{--bg:#08090c;--bg2:#0e1116;--panel:#10141a;--ink:#eef2f6;--soft:#93a1b0;
+    --steel:#7fa8c9;--steel-hi:#a8c8e4;--steel-ink:#0a141f;--line:#232a33;
+    --pin:linear-gradient(90deg,var(--steel) 0 62%,transparent 62% 64%,var(--steel) 64% 100%)}
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55}
-  h1,h2,h3{font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0}
-  a{color:var(--lav)}
-  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--steel);color:var(--steel-ink)}
+  h1,h2,h3{font-weight:800;letter-spacing:-.015em;line-height:1.04;margin:0}
+  a{color:var(--steel)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   /* HERO — full-bleed photo, name under the face */
   .hero-photo{position:relative}
-  .hero-photo img{width:100%;height:min(52vh,430px);object-fit:cover;object-position:center 22%;display:block}
-  .hero-photo figcaption{position:absolute;left:14px;bottom:12px;background:rgba(5,5,10,.72);color:var(--ink);
-    font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:2px}
+  .hero-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;
+    background:linear-gradient(180deg,transparent,rgba(8,9,12,.88));pointer-events:none}
+  .hero-photo img{width:100%;height:min(56vh,460px);object-fit:cover;object-position:center 22%;display:block}
+  .hero-photo figcaption{position:absolute;left:16px;bottom:14px;z-index:2;background:rgba(4,6,9,.72);color:var(--ink);
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:2px}
   figure{margin:0}
-  .hero-text{padding:20px 0 6px}
-  .kicker{font-size:.76rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--lav);margin:0 0 8px}
-  h1{font-size:clamp(3rem,11vw,6.2rem);text-transform:uppercase}
-  .lead{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--ink);margin:10px 0 2px;max-width:34em}
-  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  .btn{display:inline-flex;align-items:center;min-height:50px;padding:12px 22px;border-radius:999px;
-    text-decoration:none;font-size:1rem;font-weight:600;border:1px solid var(--lav);color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
-  .btn.solid{background:var(--lav);border-color:var(--lav);color:var(--lav-ink)}
+  .hero-text{padding:30px 0 10px}
+  .kicker{font-size:.74rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--steel);margin:0 0 10px}
+  .kicker::after{content:"";display:block;width:148px;height:5px;margin-top:10px;background:var(--pin)}
+  h1{font-size:clamp(3.2rem,11vw,6.6rem);text-transform:uppercase}
+  .lead{font-size:clamp(1.06rem,2.6vw,1.32rem);color:var(--ink);margin:14px 0 2px;max-width:34em}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;min-height:52px;padding:13px 24px;border-radius:999px;
+    text-decoration:none;font-size:1rem;font-weight:600;border:1px solid var(--steel);color:var(--ink);
+    background:transparent;cursor:pointer;font-family:inherit;transition:background .18s ease,color .18s ease,border-color .18s ease}
+  .btn:hover{border-color:var(--steel-hi);color:var(--steel-hi)}
+  .btn.solid{background:var(--steel);border-color:var(--steel);color:var(--steel-ink)}
+  .btn.solid:hover{background:var(--steel-hi);border-color:var(--steel-hi);color:var(--steel-ink)}
   .btn.dark{border-color:var(--line);background:var(--bg2)}
-  .socials{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:1rem}
-  .socials a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
-  /* LAVENDER IRATION STRIP */
-  .strip{background:var(--lav);color:var(--lav-ink);margin-top:26px}
-  .strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-top:16px;padding-bottom:16px}
-  .strip b{font-size:1.06rem}
-  .strip a{color:var(--lav-ink);font-weight:700}
-  /* SECTIONS — open layout, hairlines, no card wall */
-  section{padding:44px 0 6px}
-  h2{font-size:clamp(1.9rem,5.4vw,3rem);margin-bottom:10px}
-  h2 i{font-style:normal;color:var(--lav)}
-  h3{font-size:1.35rem;margin-bottom:6px}
+  .socials{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:1rem}
+  .socials a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .18s ease,color .18s ease}
+  .socials a:hover{color:var(--steel-hi);border-color:var(--steel)}
+  /* STEEL IRATION STRIP */
+  .strip{background:var(--steel);color:var(--steel-ink);margin-top:34px}
+  .strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:18px;padding-bottom:18px}
+  .strip b{font-size:1.08rem}
+  .strip a{color:var(--steel-ink);font-weight:700;text-underline-offset:3px}
+  /* SECTIONS — open layout, pro rhythm, hairlines */
+  section{padding:72px 0 8px}
+  section .kicker::after{width:96px}
+  h2{font-size:clamp(2rem,5.4vw,3.1rem);margin-bottom:14px}
+  h2 i{font-style:normal;color:var(--steel)}
+  h3{font-size:1.38rem;margin-bottom:8px}
+  p{margin:0 0 14px}
   .meta{color:var(--soft);font-size:.92rem}
-  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
   .grid.rev{grid-template-columns:.85fr 1.15fr}
   figure img{width:100%;height:auto;display:block}
-  figcaption{color:var(--soft);font-size:.82rem;margin-top:8px}
-  .rule{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
-  details{border-top:1px solid var(--line);margin-top:14px}
-  summary{cursor:pointer;font-weight:700;font-size:1.1rem;padding:16px 0;min-height:50px;list-style:none}
+  figure{overflow:hidden}
+  .grid figure img,.rule figure img{transition:transform .5s ease}
+  .grid figure:hover img{transform:scale(1.02)}
+  figcaption{color:var(--soft);font-size:.82rem;margin-top:10px;line-height:1.5}
+  .rule{border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
+  details{border-top:1px solid var(--line);margin-top:18px}
+  summary{cursor:pointer;font-weight:700;font-size:1.12rem;padding:20px 0;min-height:52px;list-style:none}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";float:right;color:var(--lav);font-weight:400}
+  summary::after{content:"+";float:right;color:var(--steel);font-weight:400;transition:transform .2s ease}
   details[open ] summary::after{content:"–"}
-  details .body{padding:0 0 20px}
-  .tracks{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:40px}
-  .tracks li{padding:7px 2px;border-bottom:1px solid var(--line);break-inside:avoid;display:flex;gap:10px}
-  .tracks .n{color:var(--lav);width:1.5em;flex:none;font-weight:700}
+  details .body{padding:0 0 24px}
+  .tracks{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:48px}
+  .tracks li{padding:8px 2px;border-bottom:1px solid var(--line);break-inside:avoid;display:flex;gap:10px}
+  .tracks .n{color:var(--steel);width:1.5em;flex:none;font-weight:700}
   .tracks .feat{color:var(--soft);font-size:.86rem}
-  ul.facts{margin:10px 0 0;padding-left:20px}
-  ul.facts li{margin:8px 0}
-  .facade{width:100%;text-align:left;background:var(--bg2);border:1px solid var(--lav);color:var(--ink);
-    padding:18px;font-size:1rem;cursor:pointer;min-height:56px;font-family:inherit;border-radius:6px}
-  .facade small{display:block;color:var(--soft);margin-top:4px}
+  ul.facts{margin:12px 0 0;padding-left:20px}
+  ul.facts li{margin:9px 0}
+  .facade{width:100%;text-align:left;background:var(--bg2);border:1px solid var(--steel);color:var(--ink);
+    padding:20px;font-size:1rem;cursor:pointer;min-height:56px;font-family:inherit;border-radius:6px;transition:border-color .18s ease,background .18s ease}
+  .facade:hover{border-color:var(--steel-hi);background:var(--panel)}
+  .facade small{display:block;color:var(--soft);margin-top:5px}
   iframe.player{width:100%;border:0;height:120px;display:block}
   iframe.video{width:100%;aspect-ratio:16/9;border:0;display:block}
   .shareurl{word-break:break-all;color:var(--soft);font-size:.9rem}
   .stickybar{display:none}
-  footer{margin-top:52px;background:#000;padding:28px 0 36px;color:var(--soft);font-size:.9rem}
+  footer{margin-top:72px;background:#000;padding:36px 0 44px;color:var(--soft);font-size:.9rem}
+  footer .wrap::before{content:"";display:block;width:148px;height:5px;background:var(--pin);margin-bottom:24px}
   @media (max-width:680px){
-    .hero-photo img{height:300px}
-    .grid,.grid.rev{grid-template-columns:1fr}
+    .wrap{padding:0 18px}
+    .hero-photo img{height:320px}
+    .hero-text{padding-top:24px}
+    section{padding:54px 0 6px}
+    .grid,.grid.rev{grid-template-columns:1fr;gap:28px}
     .tracks{columns:1}
-    .stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#000;border-top:1px solid var(--lav)}
+    .stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(0,0,0,.94);border-top:1px solid var(--steel)}
     .stickybar a{flex:1;text-align:center;padding:15px 6px;color:var(--ink);text-decoration:none;font-size:1rem;min-height:52px}
     .stickybar a+a{border-left:1px solid var(--line)}
     body{padding-bottom:54px}
@@ -85,6 +106,7 @@
 </style>
 </head>
 <body>
+
 
 <div class="hero-photo">
   <figure>
@@ -179,6 +201,13 @@
       <figcaption>Studio archive — 17th Street Recording Studio, Costa Mesa.</figcaption>
     </figure>
     <div>
+      <figure style="max-width:300px;margin:0 0 16px">
+        <img loading="lazy" src="assets/pier-2025-portrait.jpg"
+          srcset="assets/pier-2025-portrait-640.jpg 640w, assets/pier-2025-portrait.jpg 720w" sizes="(max-width:680px) 100vw, 300px"
+          alt="Micah Brown in 2025, wearing a white cap and glasses">
+        <figcaption>2025. Photo via The Pier — the photographer is not credited in the source;
+        clearance for public use still to be confirmed.</figcaption>
+      </figure>
       <h3>&ldquo;International You Day&rdquo; — with Pepper</h3>
       <p class="meta">Acoustic cover of the No Use For A Name song · <i>Operation Irie</i>, LAW Records, October 10, 2025</p>
       <div data-facade="video" data-src="https://www.youtube-nocookie.com/embed/M1sgfX0K0fw">
@@ -197,7 +226,7 @@
         </figure>
         <p class="meta">Recorded at 17th Street Recording Studio, Costa Mesa · produced, engineered,
         mixed and mastered by Lewis Richards</p>
-        <div data-facade="player" data-src="https://bandcamp.com/EmbeddedPlayer/album=387432075/size=large/bgcol=15151f/linkcol=b7a6e8/tracklist=false/artwork=small/transparent=true/">
+        <div data-facade="player" data-src="https://bandcamp.com/EmbeddedPlayer/album=387432075/size=large/bgcol=15151f/linkcol=7fa8c9/tracklist=false/artwork=small/transparent=true/">
           <button class="facade" type="button">Listen — Bandcamp player
             <small>Loads the Bandcamp player only when tapped.</small></button>
         </div>
@@ -310,7 +339,8 @@
       <a href="https://www.bandsintown.com/a/1057028-micah-brown">Bandsintown</a>
       <a href="https://www.allmusic.com/artist/micah-brown-mn0001033591">AllMusic</a>
     </nav>
-    <p>Micah Brown</p>
+    <p>Micah Brown. Facts and links as sourced December 1–2, 2026. Photos from the
+    artist&rsquo;s and the studio&rsquo;s own posts; album artwork as credited.</p>
   </div>
 </footer>
 
