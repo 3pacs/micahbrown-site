@@ -62,15 +62,17 @@
   h1{font-size:clamp(3rem,7.8vw,6rem);text-transform:uppercase;letter-spacing:-.03em}
   .lead{font-size:clamp(1.08rem,2.6vw,1.36rem);color:var(--ink);margin:16px 0 2px;max-width:34em}
   .controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-  .btn{display:inline-flex;align-items:center;min-height:52px;padding:13px 24px;border-radius:999px;
+  .btn{display:inline-flex;align-items:center;min-height:52px;padding:13px 24px;border-radius:10px;
     text-decoration:none;font-size:1rem;font-weight:600;border:1px solid var(--steel);color:var(--ink);
     background:transparent;cursor:pointer;font-family:inherit;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease,box-shadow .18s ease}
   .btn:hover{border-color:var(--steel-hi);color:var(--steel-hi)}
   .btn:active{transform:scale(.98)}
-  .btn.solid{background:linear-gradient(180deg,var(--steel-hi),var(--steel));border-color:var(--steel);color:var(--steel-ink);
-    box-shadow:0 8px 28px rgba(127,168,201,.28)}
-  .btn.solid:hover{background:linear-gradient(180deg,var(--steel-hi),var(--steel-hi));border-color:var(--steel-hi);color:var(--steel-ink)}
+  .btn.solid{background:var(--steel);border-color:var(--steel);color:var(--steel-ink)}
+  .btn.solid:hover{background:var(--steel-hi);border-color:var(--steel-hi);color:var(--steel-ink)}
   .btn.dark{border-color:var(--line);background:var(--bg2)}
+  .btn.text{min-height:44px;padding:0 2px;background:none;border:none;border-bottom:1px solid var(--line);
+    border-radius:0;font-size:.98rem}
+  .btn.text:hover{border-color:var(--steel);color:var(--steel-hi)}
   .socials{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px}
   .socials a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;
     color:var(--ink);font-size:.98rem;font-weight:600;text-decoration:none;
@@ -224,7 +226,7 @@
       <div class="controls">
         <a class="btn solid" href="#current">Listen now</a>
         <a class="btn dark" href="https://www.irationmusic.com/music" target="_blank" rel="noopener">Stream the album</a>
-        <button class="btn dark" type="button" data-share data-share-url="https://micahbrownmusic.com/">Share</button>
+        <button class="btn text" type="button" data-share data-share-url="https://micahbrownmusic.com/">Share</button>
       </div>
       <nav class="socials" aria-label="Micah Brown on social media">
         <a href="https://www.instagram.com/micahbrown/">Instagram</a>
@@ -249,7 +251,7 @@
           <small>Tap to play.</small></button>
       </div>
       <div class="controls">
-        <button class="btn dark" type="button" data-share data-share-url="https://www.youtube.com/watch?v=kgqkoSDZ65k">Share Shoyu</button>
+        <button class="btn text" type="button" data-share data-share-url="https://www.youtube.com/watch?v=kgqkoSDZ65k">Share Shoyu</button>
       </div>
       <p class="meta">Or <a href="https://www.youtube.com/watch?v=kgqkoSDZ65k">watch Shoyu on YouTube</a>.</p>
       <p class="meta">Album: <a href="https://www.irationmusic.com/music">the band&rsquo;s music page</a> ·
