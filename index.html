@@ -39,7 +39,7 @@
   a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   /* SCROLL REVEAL — set by JS only, so no-JS still shows everything */
-  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .js .rv{opacity:1;transform:none}
   .js .rv.in{opacity:1;transform:none}
   /* TOP BAR — slides in after the hero */
   .topbar{position:fixed;top:0;left:0;right:0;z-index:30;transform:translateY(-102%);
@@ -53,7 +53,7 @@
   .hero-photo{background:#000}
   .hero-photo img{width:100%;height:min(64vh,540px);object-fit:cover;object-position:center 20%;display:block;
     filter:brightness(1.05) saturate(1.06)}
-  .hero-text{padding:28px 0 8px}
+  .hero-text{padding:32px 24px 24px}
   .hero-text .controls{margin-top:20px}
   .hero-text .socials{margin-top:20px}
   figure{margin:0}
@@ -61,7 +61,7 @@
   .kicker::after{content:"";display:block;width:148px;height:5px;margin-top:12px;background:var(--pin)}
   h1{font-size:clamp(3rem,7.8vw,6rem);text-transform:uppercase;letter-spacing:-.03em}
   .lead{font-size:clamp(1.08rem,2.6vw,1.36rem);color:var(--ink);margin:16px 0 2px;max-width:34em}
-  .controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;min-height:52px;padding:13px 24px;border-radius:10px;
     text-decoration:none;font-size:1rem;font-weight:600;border:1px solid var(--steel);color:var(--ink);
     background:transparent;cursor:pointer;font-family:inherit;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease,box-shadow .18s ease}
@@ -81,7 +81,7 @@
   footer .socials{margin-bottom:22px}
 
   /* SECTIONS — open layout, pro rhythm, hairlines */
-  section.wrap{padding:84px 24px 16px}
+  section.wrap{padding:72px 24px 24px}
   section .kicker::after{width:96px}
   h2{font-size:clamp(2.1rem,5.4vw,3.3rem);margin-bottom:16px;scroll-margin-top:96px}
   h2 i{font-style:italic;color:var(--steel)}
@@ -193,15 +193,20 @@
     .wrap{padding:0 18px}
     .topbar{display:none}
     .hero-photo img{height:52svh;object-position:center 14%}
-    .hero-text{padding-top:22px}
+    .hero-text{padding:26px 18px 20px}
     .hero-text h1{font-size:clamp(2.6rem,11.5vw,4rem)}
     .hero-text .lead{margin-top:10px}
-    .hero-text .controls{margin-top:16px;gap:10px}
+    .hero-text .controls{margin-top:20px;gap:10px}
+    .hero-text .controls .btn{padding:12px 16px;font-size:.94rem}
+    .hero-text .controls .btn.text{flex-basis:100%;justify-content:flex-start;min-height:36px;border:0}
     .hero-text .socials{margin-top:14px;gap:6px 18px}
     .grid.rev>.body-col{order:-1}
-    section.wrap{padding:56px 18px 12px}
+    section.wrap{padding:48px 18px 20px}
     .grid,.grid.rev{grid-template-columns:1fr;gap:28px}
-    .gallery{grid-template-columns:1fr}
+    .socials{gap:4px 18px}
+    .catalog{gap:12px}
+    .pull{padding-left:18px;margin-bottom:28px}
+    .gallery{grid-template-columns:1fr;gap:28px}
     .record-card{grid-template-columns:1fr}
     .record-card figure{max-width:220px}
     .catalog{grid-template-columns:1fr}
