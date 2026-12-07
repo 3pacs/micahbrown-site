@@ -129,6 +129,20 @@
   .ccard b i{color:var(--ink)}
   .ccard span{color:var(--soft);font-size:.88rem}
   .ccard .go{color:var(--steel);font-weight:700}
+  /* Merch grid — clean product cards matching site palette */
+  .merch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+  .mcard{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .18s ease,transform .15s ease,background .18s ease}
+  .mcard:hover{border-color:var(--steel);transform:translateY(-2px);background:var(--panel)}
+  .mcard .mimg{background:#f4f4f2;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .mcard .mimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .mcard:hover .mimg img{transform:scale(1.03)}
+  .mcard .minfo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .mcard b{font-size:1rem;line-height:1.25}
+  .mcard .msub{color:var(--soft);font-size:.84rem;line-height:1.4}
+  .mcard .mprice{margin-top:auto;padding-top:8px;color:var(--steel);font-weight:700;font-size:.96rem}
+  @media (max-width:960px){.merch-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:680px){.merch-grid{grid-template-columns:repeat(2,1fr);gap:12px}.mcard .minfo{padding:11px 12px 13px}}
   h2 i,h3 i{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;letter-spacing:0}
   .rule{border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
   details{border-top:1px solid var(--line);margin-top:18px}
@@ -215,7 +229,7 @@
 <div class="hero-photo">
   <figure>
     <img src="assets/art-002-2020-portrait-color.jpg" width="1080" height="1080"
-      srcset="assets/art-002-2020-portrait-color-640.jpg 640w, assets/art-002-2020-portrait-color.jpg 1080w, assets/art-002-2020-portrait-color-1920.webp 1920w" sizes="100vw"
+      srcset="assets/art-002-2020-portrait-color-640.jpg 640w, assets/art-002-2020-portrait-color.jpg 1080w" sizes="100vw"
       alt="Portrait of Micah Brown" fetchpriority="high">
   </figure>
 </div>
@@ -234,6 +248,7 @@
         <a href="https://open.spotify.com/artist/2EBxSoWRGoGZAi6szLqiRU">Spotify</a>
         <a href="https://micahbrown.bandcamp.com/music">Bandcamp</a>
         <a href="https://www.bandsintown.com/a/1057028-micah-brown">Bandsintown</a>
+        <a href="#merch">Merch</a>
       </nav>
 </div>
 
@@ -456,6 +471,51 @@
   </details>
 </section>
 
+<section class="wrap rv" aria-labelledby="merch">
+  <p class="kicker">04 · Merch</p>
+  <h2 id="merch">Goods</h2>
+  <p class="meta">Heavyweight garment-dyed tees, hoodies and embroidered caps, made to order through the official shop.</p>
+  <div class="merch-grid">
+    <a class="mcard" href="https://micahbrown-shop.fourthwall.com/products/micah-brown-wordmark-tee" target="_blank" rel="noopener">
+      <div class="mimg"><img loading="lazy" src="assets/merch-wordmark-tee.jpg" width="720" height="900" alt="Micah Brown Wordmark Tee in Pepper"></div>
+      <div class="minfo">
+        <b>Wordmark Tee</b>
+        <span class="msub">Comfort Colors 1717 · Pepper, Black</span>
+        <span class="mprice">$32</span>
+      </div>
+    </a>
+    <a class="mcard" href="https://micahbrown-shop.fourthwall.com/products/micah-brown-wordmark-hoodie" target="_blank" rel="noopener">
+      <div class="mimg"><img loading="lazy" src="assets/merch-wordmark-hoodie.jpg" width="720" height="900" alt="Micah Brown Wordmark Hoodie in Pepper"></div>
+      <div class="minfo">
+        <b>Wordmark Hoodie</b>
+        <span class="msub">Comfort Colors 1567 · Pepper</span>
+        <span class="mprice">$58</span>
+      </div>
+    </a>
+    <a class="mcard" href="https://micahbrown-shop.fourthwall.com/products/micah-brown-california-soul-folk-tee" target="_blank" rel="noopener">
+      <div class="mimg"><img loading="lazy" src="assets/merch-zigzag-tee.jpg" width="720" height="900" alt="Micah Brown California Soul Folk Tee in Ivory"></div>
+      <div class="minfo">
+        <b>California Soul Folk Tee</b>
+        <span class="msub">Comfort Colors 1717 · Ivory, Chalky Mint</span>
+        <span class="mprice">$32</span>
+      </div>
+    </a>
+    <a class="mcard" href="https://micahbrown-shop.fourthwall.com/products/micah-brown-ice-cream-cone-cap" target="_blank" rel="noopener">
+      <div class="mimg"><img loading="lazy" src="assets/merch-cone-cap.jpg" width="720" height="900" alt="Micah Brown Ice Cream Cone Cap in Black"></div>
+      <div class="minfo">
+        <b>Ice Cream Cone Cap</b>
+        <span class="msub">Yupoong Dad Cap · Black, Spruce, Khaki</span>
+        <span class="mprice">$29</span>
+      </div>
+    </a>
+  </div>
+  <div class="controls">
+    <a class="btn solid" href="https://micahbrown-shop.fourthwall.com/" target="_blank" rel="noopener">Visit the shop</a>
+  </div>
+  <p class="meta" style="margin-top:14px">Checkout, fulfillment and order support are handled by Fourthwall.
+  Archive stock, CDs and 7&Prime; vinyl remain on <a href="https://micahbrown.bandcamp.com/merch" target="_blank" rel="noopener">Bandcamp</a>.</p>
+</section>
+
 <footer>
   <div class="wrap">
     <p class="wordmark" aria-hidden="true">Micah Brown</p>
@@ -464,6 +524,7 @@
       <a href="https://www.facebook.com/micahbrownmusic">Facebook</a>
       <a href="https://open.spotify.com/artist/2EBxSoWRGoGZAi6szLqiRU">Spotify</a>
       <a href="https://micahbrown.bandcamp.com/music">Bandcamp</a>
+      <a href="https://micahbrown-shop.fourthwall.com/">Merch</a>
       <a href="https://audius.co/micahbrownmusic">Audius</a>
       <a href="https://www.bandsintown.com/a/1057028-micah-brown">Bandsintown</a>
       <a href="https://www.allmusic.com/artist/micah-brown-mn0001033591">AllMusic</a>
@@ -476,6 +537,7 @@
 <nav class="stickybar" id="stickybar" aria-label="Quick actions">
   <a href="#current">Listen</a>
   <a href="#solo">Records</a>
+  <a href="#merch">Merch</a>
   <a href="https://www.bandsintown.com/a/1057028-micah-brown">Follow</a>
 </nav>
 
