@@ -220,6 +220,36 @@
     .stickybar a+a{border-left:1px solid var(--line)}
     body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   }
+
+  /* Editorial refinement */
+  .hero-photo{max-width:1600px;margin:0 auto}
+  .hero-photo img{height:clamp(380px,44vw,620px);object-position:center 38%}
+  .hero-text{padding-top:40px;padding-bottom:40px}
+  .hero-text .kicker::after{display:none}
+  .hero-text h1{font-size:clamp(3rem,8vw,7rem);letter-spacing:-.055em}
+  .hero-text .lead{font-size:clamp(1.05rem,1.7vw,1.25rem);color:var(--soft);max-width:38em}
+  .hero-text .socials{gap:6px 24px;margin-top:24px}
+  .socials a{border-bottom-color:transparent;font-weight:500}
+  section.wrap{border-top:1px solid var(--line);padding-top:64px;margin-top:32px}
+  section .kicker::after{display:none}
+  section .kicker{letter-spacing:.2em;margin-bottom:16px}
+  .release-intro{font-size:1.14rem;line-height:1.7;max-width:34em;margin-bottom:26px}
+  .grid>figure img,.rail figure img,.gallery figure img{border-radius:2px;box-shadow:none}
+  .qcard{background:transparent;border-left:1px solid var(--steel-dim);border-radius:0;padding:12px 24px;margin:24px 0}
+  .catalog{gap:0}
+  .ccard{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 0}
+  .ccard:hover{background:transparent;transform:none}
+  .release-notes .body{font-size:.94rem;color:var(--soft)}
+  @media(max-width:680px){
+    .hero-photo img{height:48svh;min-height:320px;object-position:center 18%}
+    .hero-text{padding-top:28px;padding-bottom:24px}
+    .hero-text .controls .btn.text{flex-basis:auto}
+    .hero-text .controls [data-share]{margin-left:auto}
+    section.wrap{margin-top:24px;padding-top:40px}
+    h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.12}
+    .release-intro{font-size:1.06rem}
+    .pull p{font-size:1.5rem;line-height:1.35}
+  }
 </style>
 </head>
 <body>
@@ -243,8 +273,8 @@
       <h1>Micah Brown</h1>
       <p class="lead">Lead guitar and vocals with Iration. Solo records and studio sessions from Southern California.</p>
       <div class="controls">
-        <a class="btn solid" href="#current">Listen now</a>
-        <a class="btn dark" href="https://open.spotify.com/album/32NMl9njphnKqGJJPhNrSG" target="_blank" rel="noopener">Stream the album</a>
+        <a class="btn solid" href="#current">Hear the latest</a>
+        <a class="btn text" href="#solo">Explore solo records</a>
         <button class="btn text" type="button" data-share data-share-url="https://micahbrownmusic.com/">Share</button>
       </div>
       <nav class="socials" aria-label="Micah Brown on social media">
@@ -258,14 +288,12 @@
 </div>
 
 <section class="wrap rv" aria-labelledby="current">
-  <p class="kicker">01 · Current work — Iration</p>
+  <p class="kicker">With Iration</p>
   <h2 id="current"><i>Where It All Began</i></h2>
   <p class="meta">The band&rsquo;s eleventh studio album · May 1, 2026 · Three Prong Records</p>
   <div class="grid">
     <div>
-      <p>Micah plays guitar and sings on the record. On &ldquo;Shoyu&rdquo; — released as a single on
-      March 6, 2026 — he is one of six credited writers: Micah Pueschel, Micah Brown, Adam Taylor,
-      Joseph Dickens, Cayson Peterson and Drake Peterson. Produced by Iration.</p>
+      <p class="release-intro">Guitar, vocals, and a co-writing credit on &ldquo;Shoyu.&rdquo; Hear Micah with Iration on <i>Where It All Began</i>.</p>
       <div data-facade="video" data-title="YouTube player — Shoyu, Iration official video" data-src="https://www.youtube-nocookie.com/embed/kgqkoSDZ65k">
         <button class="facade" type="button">Watch — &ldquo;Shoyu&rdquo; official video
           <small>Tap to play.</small></button>
@@ -275,10 +303,14 @@
       </div>
       <p class="meta">Or <a href="https://www.youtube.com/watch?v=kgqkoSDZ65k">watch Shoyu on YouTube</a> ·
       <a href="https://open.spotify.com/track/5kymvanJc9gmraQTpHf95a">stream it on Spotify</a>.</p>
+      <details class="release-notes"><summary>Credits &amp; release notes</summary><div class="body">      <p>Micah plays guitar and sings on the record. On &ldquo;Shoyu&rdquo; — released as a single on
+      March 6, 2026 — he is one of six credited writers: Micah Pueschel, Micah Brown, Adam Taylor,
+      Joseph Dickens, Cayson Peterson and Drake Peterson. Produced by Iration.</p>
       <p class="meta">Album: <a href="https://open.spotify.com/album/32NMl9njphnKqGJJPhNrSG">listen on Spotify</a> ·
       <a href="https://www.irationmusic.com/music">the band&rsquo;s music page</a> ·
       Shoyu credits: <a href="https://www.irationmusic.com/shoyu">irationmusic.com/shoyu</a> ·
       his member page: <a href="https://www.irationmusic.com/micah-brown">irationmusic.com/micah-brown</a></p>
+</div></details>
       <details>
         <summary>Liner notes — tracklist</summary>
         <div class="body">
@@ -313,7 +345,7 @@
 </section>
 
 <section class="wrap rv" aria-labelledby="solo">
-  <p class="kicker">02 · Solo</p>
+  <p class="kicker">Solo records</p>
   <h2 id="solo">His own records</h2>
   <blockquote class="pull">
     <p>&ldquo;wildly intimidating blast of dexterous finger-picking&rdquo;</p>
@@ -383,7 +415,7 @@
 </section>
 
 <section class="wrap rv" aria-labelledby="story">
-  <p class="kicker">03 · How it started</p>
+  <p class="kicker">His story</p>
   <h2 id="story">An open mic and fifty bucks</h2>
   <div class="grid onecol">
     <div>
@@ -477,7 +509,7 @@
 </section>
 
 <section class="wrap rv" aria-labelledby="merch">
-  <p class="kicker">04 · Merch</p>
+  <p class="kicker">Merch</p>
   <h2 id="merch">Goods</h2>
   <p class="meta">Heavyweight garment-dyed tees, hoodies and structured snapbacks, made to order through the official shop.</p>
   <div class="merch-grid">
