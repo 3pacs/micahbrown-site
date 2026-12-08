@@ -33,18 +33,19 @@ function renderRoute(initial=false){
   document.querySelectorAll('[data-filter]').forEach(filter=>filter.setAttribute('aria-pressed',filter.dataset.filter===route.filter));
   document.getElementById('shop-count').textContent=count+(count===1?' item':' items');
  }
- // Pause a user-opened inline player when leaving its record screen.
- document.querySelectorAll('iframe.player').forEach(frame=>{if(route.view!=='music'||route.record!=='the-isle-of-her')frame.replaceWith(makePlayerButton())});
+ renderSpotifyRecord(route);
  document.title=(route.record?document.querySelector('[data-record="'+route.record+'"] h2').textContent:viewNames[route.view])+' — Micah Brown';
  document.getElementById('route-status').textContent=route.record?document.querySelector('[data-record="'+route.record+'"] h2').textContent:viewNames[route.view];
  window.scrollTo({top:savedScroll.get(route.key)||0,behavior:'instant'});
  if(!initial&&(changed||route.record)){const heading=route.record?document.querySelector('[data-record="'+route.record+'"] h2'):document.querySelector('[data-view="'+route.view+'"] h1');heading.focus({preventScroll:true})}
  currentKey=route.key;currentView=route.view;
 }
-const playerTemplate=document.getElementById('isle-player').cloneNode(true);
-function makePlayerButton(){const box=playerTemplate.cloneNode(true);box.querySelector('button').addEventListener('click',()=>activate(box));return box}
-function activate(box){const frame=document.createElement('iframe');frame.src=box.dataset.src;frame.className='player';frame.id=box.id;frame.title=box.dataset.title;frame.allow='encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';box.replaceWith(frame)}
-document.querySelectorAll('[data-facade]').forEach(box=>box.querySelector('button').addEventListener('click',()=>activate(box)));
+function spotifyFrame(uri,title){
+ const frame=document.createElement('iframe');frame.className='spotify-embed';frame.src='https://open.spotify.com/embed/'+uri+'?utm_source=generator&theme=0';frame.title=title+' — Spotify player';frame.width='100%';frame.height=uri.startsWith('track/')?'152':'352';frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';return frame;
+}
+function renderSpotifyRecord(route){
+ document.querySelectorAll('.spotify-record').forEach(box=>{const active=route.view==='music'&&route.record===box.dataset.recordSlug;if(!active)box.replaceChildren();else if(!box.firstChild)box.append(spotifyFrame(box.dataset.spotify,box.dataset.title))});
+}
 document.querySelectorAll('[role=tab]').forEach(tab=>tab.addEventListener('keydown',event=>{
  const tabs=[...document.querySelectorAll('[role=tab]')];let next;
  if(event.key==='ArrowRight')next=(tabs.indexOf(tab)+1)%tabs.length;
@@ -68,3 +69,10 @@ const merchDialog=document.querySelector('.merch-dialog');
 document.querySelectorAll('[data-design]').forEach(button=>button.addEventListener('click',()=>{merchDialog.querySelector('h2').textContent=button.dataset.designTitle;const image=merchDialog.querySelector('.merch-proof');image.src='assets/'+button.dataset.design+'.webp';image.alt=button.dataset.designTitle+' with the original stacked white logo';merchDialog.showModal()}));
 document.querySelector('[data-close-merch]').addEventListener('click',()=>merchDialog.close());
 merchDialog.addEventListener('click',event=>{if(event.target===merchDialog)merchDialog.close()});
+
+const listenDialog=document.querySelector('.listen-dialog');
+function closeSpotify(){listenDialog.close();listenDialog.querySelector('.spotify-dialog-player').replaceChildren()}
+document.querySelectorAll('[data-listen]').forEach(link=>link.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();const uri=link.dataset.listen;listenDialog.querySelector('h2').textContent=link.dataset.listenTitle;listenDialog.querySelector('.spotify-open').href='https://open.spotify.com/'+uri;listenDialog.querySelector('.spotify-dialog-player').replaceChildren(spotifyFrame(uri,link.dataset.listenTitle));listenDialog.showModal()}));
+document.querySelector('[data-close-listen]').addEventListener('click',closeSpotify);
+listenDialog.addEventListener('click',event=>{if(event.target===listenDialog)closeSpotify()});
+listenDialog.addEventListener('close',()=>listenDialog.querySelector('.spotify-dialog-player').replaceChildren());
