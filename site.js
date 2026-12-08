@@ -1,0 +1,70 @@
+const viewNames={home:'Home',music:'Music',live:'Shows',shop:'Shop',about:'About'};
+const viewElements=[...document.querySelectorAll('[data-view]')];
+const records=[...document.querySelectorAll('[data-record]')];
+const savedScroll=new Map();let currentKey='';let currentView='';
+function readRoute(){
+ const parts=location.hash.slice(1).split('/').filter(Boolean);let view=parts[0]||document.body.dataset.initialView||'home';
+ if(view==='solo')return {view:'music',tab:'solo',key:'music/solo'};
+ if(view==='merch')return {view:'shop',filter:'all',key:'shop'};
+ if(view==='story')return {view:'about',key:'about'};
+ if(!viewNames[view])view='home';
+ const route={view,key:parts.join('/')||view};
+ if(view==='music'){
+  route.tab=parts[1]==='collabs'?'videos':(['solo','iration','videos'].includes(parts[1])?parts[1]:'solo');
+  if(parts[1]==='record'&&records.some(r=>r.dataset.record===parts[2])){route.record=parts[2];route.tab=records.find(r=>r.dataset.record===parts[2]).dataset.group||'solo'}
+ }
+ if(view==='shop')route.filter=['tees','hoodies','hats'].includes(parts[1])?parts[1]:'all';
+ return route;
+}
+function renderRoute(initial=false){
+ const route=readRoute();if(currentKey)savedScroll.set(currentKey,window.scrollY);
+ const changed=currentView!==route.view;
+ viewElements.forEach(el=>el.hidden=el.dataset.view!==route.view);
+ document.querySelectorAll('[data-nav]').forEach(link=>{const active=link.dataset.nav===route.view;if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
+ if(route.view==='music'){
+  document.querySelector('.music-overview').hidden=!!route.record;
+  document.querySelector('.music-tabs').hidden=!!route.record;
+  records.forEach(el=>el.hidden=el.dataset.record!==route.record);
+  document.querySelectorAll('[role=tabpanel]').forEach(panel=>panel.hidden=panel.id!=='panel-'+route.tab);
+  document.querySelectorAll('[role=tab]').forEach(tab=>{const active=tab.id==='tab-'+route.tab;tab.setAttribute('aria-selected',active);tab.tabIndex=active?0:-1});
+ }
+ if(route.view==='shop'){
+  let count=0;document.querySelectorAll('.mcard').forEach(card=>{card.hidden=route.filter!=='all'&&card.dataset.category!==route.filter;if(!card.hidden)count++});
+  document.querySelectorAll('[data-filter]').forEach(filter=>filter.setAttribute('aria-pressed',filter.dataset.filter===route.filter));
+  document.getElementById('shop-count').textContent=count+(count===1?' item':' items');
+ }
+ // Pause a user-opened inline player when leaving its record screen.
+ document.querySelectorAll('iframe.player').forEach(frame=>{if(route.view!=='music'||route.record!=='the-isle-of-her')frame.replaceWith(makePlayerButton())});
+ document.title=(route.record?document.querySelector('[data-record="'+route.record+'"] h2').textContent:viewNames[route.view])+' — Micah Brown';
+ document.getElementById('route-status').textContent=route.record?document.querySelector('[data-record="'+route.record+'"] h2').textContent:viewNames[route.view];
+ window.scrollTo({top:savedScroll.get(route.key)||0,behavior:'instant'});
+ if(!initial&&(changed||route.record)){const heading=route.record?document.querySelector('[data-record="'+route.record+'"] h2'):document.querySelector('[data-view="'+route.view+'"] h1');heading.focus({preventScroll:true})}
+ currentKey=route.key;currentView=route.view;
+}
+const playerTemplate=document.getElementById('isle-player').cloneNode(true);
+function makePlayerButton(){const box=playerTemplate.cloneNode(true);box.querySelector('button').addEventListener('click',()=>activate(box));return box}
+function activate(box){const frame=document.createElement('iframe');frame.src=box.dataset.src;frame.className='player';frame.id=box.id;frame.title=box.dataset.title;frame.allow='encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';box.replaceWith(frame)}
+document.querySelectorAll('[data-facade]').forEach(box=>box.querySelector('button').addEventListener('click',()=>activate(box)));
+document.querySelectorAll('[role=tab]').forEach(tab=>tab.addEventListener('keydown',event=>{
+ const tabs=[...document.querySelectorAll('[role=tab]')];let next;
+ if(event.key==='ArrowRight')next=(tabs.indexOf(tab)+1)%tabs.length;
+ if(event.key==='ArrowLeft')next=(tabs.indexOf(tab)+tabs.length-1)%tabs.length;
+ if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;
+ if(next===undefined)return;event.preventDefault();tabs[next].focus();location.hash=tabs[next].getAttribute('href');
+}));
+document.querySelectorAll('[data-filter]').forEach(filter=>filter.addEventListener('keydown',event=>{if(event.key===' '){event.preventDefault();location.hash=filter.getAttribute('href')}}));
+document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();document.querySelector('[data-view]:not([hidden]) h1').focus()});
+window.addEventListener('hashchange',()=>renderRoute());
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+renderRoute(true);
+const recordsDialog=document.querySelector('.records-dialog');
+document.querySelector('[data-open-records]').addEventListener('click',()=>recordsDialog.showModal());
+document.querySelector('[data-close-records]').addEventListener('click',()=>recordsDialog.close());
+recordsDialog.addEventListener('click',event=>{if(event.target===recordsDialog)recordsDialog.close()});
+recordsDialog.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>recordsDialog.close()));
+
+document.querySelector('[data-read-story]').addEventListener('click',()=>{const story=document.getElementById('profile-story');story.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});story.focus({preventScroll:true})});
+const merchDialog=document.querySelector('.merch-dialog');
+document.querySelectorAll('[data-design]').forEach(button=>button.addEventListener('click',()=>{merchDialog.querySelector('h2').textContent=button.dataset.designTitle;const image=merchDialog.querySelector('.merch-proof');image.src='assets/'+button.dataset.design+'.webp';image.alt=button.dataset.designTitle+' with the original stacked white logo';merchDialog.showModal()}));
+document.querySelector('[data-close-merch]').addEventListener('click',()=>merchDialog.close());
+merchDialog.addEventListener('click',event=>{if(event.target===merchDialog)merchDialog.close()});
