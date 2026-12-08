@@ -1,4 +1,4 @@
-const viewNames={home:'Home',music:'Music',live:'Shows',shop:'Shop',about:'About'};
+const viewNames={home:'Home',music:'Music',live:'Shows',shop:'Shop',about:'About',credits:'Credits'};
 const viewElements=[...document.querySelectorAll('[data-view]')];
 const records=[...document.querySelectorAll('[data-record]')];
 const savedScroll=new Map();let currentKey='';let currentView='';
@@ -20,7 +20,7 @@ function renderRoute(initial=false){
  const route=readRoute();if(currentKey)savedScroll.set(currentKey,window.scrollY);
  const changed=currentView!==route.view;
  viewElements.forEach(el=>el.hidden=el.dataset.view!==route.view);
- document.querySelectorAll('[data-nav]').forEach(link=>{const active=link.dataset.nav===route.view;if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
+ document.querySelectorAll('[data-nav]').forEach(link=>{const active=link.dataset.nav===route.view;if(active)link.setAttribute('aria-current','page');else if(route.view==='credits'&&link.dataset.nav==='about'&&link.closest('.app-nav'))link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
  if(route.view==='music'){
   document.querySelector('.music-overview').hidden=!!route.record;
   document.querySelector('.music-tabs').hidden=!!route.record;
@@ -33,6 +33,7 @@ function renderRoute(initial=false){
   document.querySelectorAll('[data-filter]').forEach(filter=>filter.setAttribute('aria-pressed',filter.dataset.filter===route.filter));
   document.getElementById('shop-count').textContent=count+(count===1?' item':' items');
  }
+ const activeListen=document.querySelector('.listen-dialog[open]');if(activeListen&&currentKey!==route.key){activeListen.close();activeListen.querySelector('.spotify-dialog-player').replaceChildren()}
  renderSpotifyRecord(route);
  document.title=(route.record?document.querySelector('[data-record="'+route.record+'"] h2').textContent:viewNames[route.view])+' — Micah Brown';
  document.getElementById('route-status').textContent=route.record?document.querySelector('[data-record="'+route.record+'"] h2').textContent:viewNames[route.view];
@@ -76,3 +77,25 @@ document.querySelectorAll('[data-listen]').forEach(link=>link.addEventListener('
 document.querySelector('[data-close-listen]').addEventListener('click',closeSpotify);
 listenDialog.addEventListener('click',event=>{if(event.target===listenDialog)closeSpotify()});
 listenDialog.addEventListener('close',()=>listenDialog.querySelector('.spotify-dialog-player').replaceChildren());
+
+// Search opens matching artist groups; clearing restores the previous choices.
+const creditsSearch=document.getElementById('credits-search');
+function creditSearchText(value){return value.normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase().replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+let creditOpenState=null;
+creditsSearch.addEventListener('input',()=>{
+ const query=creditSearchText(creditsSearch.value);
+ const groups=[...document.querySelectorAll('[data-credit-artist]')];
+ if(query&&!creditOpenState)creditOpenState=new Map(groups.map(group=>[group,group.open]));
+ let matches=0;
+ groups.forEach(group=>{
+  let count=0;
+  group.querySelectorAll('[data-credit-search]').forEach(row=>{const haystack=creditSearchText(row.dataset.creditSearch);const match=!query||query.split(' ').every(word=>haystack.includes(word));row.hidden=!match;if(match)count++});
+  group.hidden=count===0;
+  if(query)group.open=count>0;else if(creditOpenState)group.open=creditOpenState.get(group)||false;
+  matches+=count;
+ });
+ document.querySelectorAll('[data-credit-section]').forEach(section=>section.hidden=![...section.querySelectorAll('[data-credit-artist]')].some(group=>!group.hidden));
+ document.getElementById('credits-empty').hidden=matches!==0;
+ document.getElementById('credits-status').textContent=query?(matches+' matching '+(matches===1?'credit':'credits')):'';
+ if(!query)creditOpenState=null;
+});
